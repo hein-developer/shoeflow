@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShoeFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: red;
+      transform: translateX(-110%);
+      transition: all 0.3s linear;
+    }
+
+    .nav-item:hover::after {
+      transform: translateX(0);
+    }
+
+    .nav-item:hover {
+      color: red;
+    }
+
+    .bounce-animation {
+      animation: bounce 1s linear infinite;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: translateX(0px);
+      }
+      50% {
+        transform: translate(10px);
+      }
+      100% {
+        transform: translate(0px);
+      }
+    }
+
+    .card-overlay {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0), #0e0e0e)
+    }
+
+    .product-card:hover img {
+      scale: 1.1;
+    }
+
+    .product-card:hover {
+      border: solid 3px;
+      border-color: white;
+    }
+
+    .product-detail-card:hover .product-detail-card-overlay {
+      opacity: 1;
+    }
+
+    .box-shadow {
+      box-shadow: 1px 1px 10px #888888;
+    }
+
+    .hover-card:hover .hover-first {
+      opacity: 1;
+    }
+
+    .hover-card:hover .hover {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="h-auto bg-[#0E0E0E] font-[Roboto]">
+    <div class="xl:px-[80px] px-[20px] pt-[5%] bg-[#0E0E0E]">
+      <div class="flex justify-between items-center pb-[3%]">
+        <img class="cursor-pointer xl:w-52 w-40" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/6637c824ebd359d735eaa138_Logo%20(1).webp" alt="">
+        <div class="pr-1 flex bg-white rounded-md items-center md:flex hidden xl:w-[550px] w-[400px] py-1 text-black">
+          <input class="pl-4 rounded-md outline-none text-black py-2 w-full placeholder-gray-700 font-medium" 
+          type="text" placeholder="What are you looking for?">
+          <div class="px-3  py-2 bg-black text-white rounded-md hover:bg-[red] cursor-pointer duration-[0.4s]">
+            <svg class="font-semibold" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentcolor" d="m19.485 20.154l-6.262-6.262q-.75.639-1.725.989t-1.96.35q-2.402 0-4.066-1.663T3.808 9.503T5.47 5.436t4.064-1.667t4.068 1.664T15.268 9.5q0 1.042-.369 2.017t-.97 1.668l6.262 6.261zM9.539 14.23q1.99 0 3.36-1.37t1.37-3.361t-1.37-3.36t-3.36-1.37t-3.361 1.37t-1.37 3.36t1.37 3.36t3.36 1.37"/></svg>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <img class="w-12 lg:block hidden " src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66433ab699f2348f63aa3c38_headphones.webp" alt="">
+          <div class="text-white lg:block hidden pr-4">
+            <p class="uppercase font-medium">Need Help?</p>
+            <p class="font-medium">0123-456-789</p>
+          </div>
+          <div class="flex items-center gap-8">
+            <img class="xl:block xl:w-7 hidden" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66348d48f95f40d7af7cb8da_user%20(1).webp" alt="">
+            <div class="relative">
+              <img class="w-7" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66348d7190ceb2adf0754ea5_shopping-bag.webp" alt="">
+            </div>     
+          </div>
+        </div>
+      </div>     
+    </div>
+    <div class="text-white border-y-[1px] py-4 border-[rgb(48,48,48)]">
+      <ul class="flex gap-8 items-center lg:justify-center justify-between px-[20px] font-medium ">
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Home</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">About Us</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Shop</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Blog</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Faq</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Contact</li>
+        <li class="cursor-pointer nav-item relative overflow-hidden pb-1 duration-[0.5s] lg:block hidden">Pages</li>
+        <li class="flex items-center justify-center gap-7">
+          <p class="cursor-pointer text-xl font-bold hover:text-red-600 duration-[0.4s]">Ongoing offers</p>
+          <div class="px-2 py2 bg-red-600 text-xs font-bold relative bounce-animation">
+            <div class="absolute bg-red-600 w-[11px] h-[11px] rotate-[45deg] left-[-5px] top-[2.5px]">
+            </div>Sale
+          </div>
+        </li>
+        <li>
+          <svg class="lg:hidden block flex justify-between cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="#888888" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+        </li>
+      </ul>
+    </div>
+    <div class="xl:px-[80px] px-[20px] pt-[10%] lg:flex lg:flex-row flex flex-col items-center justify-center gap-5">
+      <div class="pb-[5%]">
+        <h1 class="text-white font-bold md:text-6xl text-[36px] w-[95%] leading-normal">Step into Greatness with Shoeflow- Your Path to Style</h1>
+        <p class="md:text-4xl text-[30px] text-red-600 font-semibold pt-[3%] pb-[5%]">Velocity Venture</p>
+        <button class="bg-white text-red-600 text-md px-8 py-3 rounded-md">View Products</button>
+      </div>
+      <div class="lg:w-full w-[80%]">
+        <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635ffd5623b2c740b1b5287_7433.webp" alt="">
+      </div>      
+    </div>
+    <div class="flex justify-center items-center gap-2 md:pb-[5%] pb-[10%]">
+      <div class="px-5 py-2 bg-red-600 rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+    </div>
+    <div class="xl:px-[80px] px-[20px]">
+      <div class="flex border-y-[2px] gap-3 py-8 ">
+        <p class="text-white font-bold text-4xl">Our Top</p>
+        <p class="text-red-600 font-bold text-4xl">Shoes</p>
+      </div>
+    </div>   
+    <div class="grid md:grid-cols-3 grid-row-2 items-stretch grid-cols-1 xl:h-[100vh] lg:h-[80vh] md:h-[70vh] mt-10 xl:mx-[80px] mx-[20px] gap-5 ">
+      <div class="md:h-auto h-[350px] rounded-2xl overflow-hidden relative flex items-end pb-14 pl-10 product-card cursor-pointer row-span-2">
+        <div class="absolute top-0 left-0 w-full h-full card-overlay z-[10] translate-y-[50%]"></div>
+        <img class="w-full h-full absolute top-0 left-0 object-cover transition-all duration-[0.4s]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66362bd482e98a1800962b4d_irene-kredenets-KStSiM1UvPw-unsplash-p-500.jpg" alt="">
+        <div class="relative z-10 items-end">
+          <p class="text-white text-2xl font-bold">Summit Sneakers</p>
+          <p class="text-white font-semibold">Hottest Deals Of The Month</p>
+        </div>
+      </div>
+      <div class="md:h-auto h-[350px] rounded-2xl overflow-hidden relative flex items-end pb-14 pl-10 product-card cursor-pointer">
+        <div class="md:row-span-1">
+          <div class="absolute top-0 left-0 w-full h-full card-overlay z-[10] translate-y-[50%]"></div>
+          <img class="w-full h-full absolute top-0 left-0 object-cover transition-all duration-[0.4s]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66362bd482e98a1800962be2_zachary-keimig-o_U0kPh7uu0-unsplash-p-500.jpg" alt="">
+          <div class="relative z-10 items-end">
+            <p class="text-white text-2xl font-bold">Turbo Trainers</p>
+            <p class="text-white font-semibold">Grab The Latest Shoes</p>
+          </div>
+        </div>
+      </div>
+      <div class="md:h-auto h-[350px] rounded-2xl overflow-hidden relative flex items-end pb-14 pl-10 product-card cursor-pointer md:col-start-2 md:row-start-2">
+          <div class="absolute top-0 left-0 w-full h-full card-overlay z-[10] translate-y-[50%]"></div>
+          <img class="w-full h-full absolute top-0 left-0 object-cover transition-all duration-[0.4s]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66362bd582e98a1800962c48_23442.webp" alt="">    
+          <div class="relative z-10 items-end">
+            <p class="text-white text-2xl font-bold">Dapper Derby Elegance</p>
+            <p class="text-white font-semibold">400+ Products Available</p>
+          </div>
+      </div>
+      <div class="md:h-auto h-[350px] rounded-2xl overflow-hidden relative flex items-end pb-14 pl-10 product-card cursor-pointer md:row-span-2">
+        <div>
+          <div class="absolute top-0 left-0 w-full h-full card-overlay z-[10] translate-y-[50%] "></div>
+          <img class="w-full h-full absolute top-0 left-0 object-cover transition-all duration-[0.4s]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66362bd482e98a1800962bb6_mojtaba-fahiminia-t4g1gctAaKk-unsplash-p-500.jpg" alt="">
+          <div class="relative z-10 items-end">
+            <p class="text-white text-2xl font-bold">Refined Oxford Classics</p>
+            <p class="text-white font-semibold">Imported from USA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="xl:px-[80px] px-[20px] pt-[5%] pb-[2%]">
+      <div class="flex border-y-[2px] gap-3 py-8 ">
+        <p class="text-white font-bold text-4xl">Latest</p>
+        <p class="text-red-600 font-bold text-4xl">Products</p>
+      </div>
+    </div>   
+    <div class="xl:px-[80px] px-[20px]">
+      <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-10 gap-y-5">
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-md" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663533882f2ec6473082c576_23442%20(1).webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s]">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="xl:basis-[80%] basis-[60%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635f4230edfd934c9d0317b_734-p-500.webp" alt="">
+            </div>
+            <div class="xl:basis-[50%] basis-[60%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">Rogue Rhythum</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$210.00 USD</p>
+                <del class="text-white font-semibold text-lg">$230.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI3450958</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center xl:pb-10 pb-5 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6632a235dd7bdbff81661e4e_freepik-export-20240501191226MRll-p-2000.webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="md:basis-[80%] basis-[50%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6632a227b47b00ab61467c0b_freepik-export-20240501191347Awot-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">StarShoe</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$375.00 USD</p>
+                <del class="text-white font-semibold text-lg">$400.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI3450958</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6634b4c28be48e31b2b734ef_2979.jpg " alt="">
+            <div class="relative z[4] md:flex hidden">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="basis-[80%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635f3771705b50016352f8c_2979-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">Mystic Glide</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$210.00 USD</p>
+                <del class="text-white font-semibold text-lg">$240.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI1439442</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/66357106ee508571ec3a7b49_975.webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="basis-[80%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%] ">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635ffaf0edfd934c9d9a69f_9402-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">VortexPulse</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$180.00 USD</p>
+                <del class="text-white font-semibold text-lg">$210.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: KT1439442</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="xl:px-[80px] px-[20px] pt-[5%]">
+      <div class="flex lg:flex-row flex-col items-center gap-10 rounded-xl xl:h-[70vh] lg:h-[100vh] h-auto border-[2px] md:px-10 px-5 py-10 relative hover-card">
+        <div class="absolute bg-white left-0 top-0 w-full h-full rounded-lg opacity-0 hover-first transition-all duration-[0.8s]"></div>
+        <div class="flex md:flex-row flex-col basis-[70%] items-center justify-between gap-5">
+          <div class="flex md:flex-col flex-row md:basis-[15%]  gap-5 justify-between ">
+            <div class="border-[2px] flex items-center justify-center rounded-xl border-red-600 transition-all duration-[0.4] h-[70px] relative cursor-pointer">
+              <img class="object-cover" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663573a7f1254726f4d3e34b_freepik-export-20240501185959vjg2-p-500.webp" alt="">
+            </div>
+            <div class="border-[2px] border-black rounded-xl flex justify-center items-center hover:border-red-600 transition-all duration-[0.4] h-[70px] overflow-hidden relative cursor-pointer">
+              <img class="scale-[1.7]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663573b9b8dd9d235ae4e878_1618-p-500.webp" alt="">
+            </div>
+            <div class="border-[2px] border-black rounded-xl flex justify-center items-center hover:border-red-600 transition-all duration-[0.4] h-[70px] overflow-hidden relative cursor-pointer">
+              <img class="scale-[1.5]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6634b563dc3cb7acca7f7544_125768-p-500.webp" alt="">
+            </div>
+            <div class="border-[2px] border-black rounded-xl flex justify-center items-center hover:border-red-600 transition-all duration-[0.4] h-[70px] overflow-hidden relative cursor-pointer">
+              <img class="scale-[1.7]" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6634b4bc080b4cb609ad7e59_133039-p-500.webp" alt="">
+            </div>
+          </div>
+          <div class="relative">
+            <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663573a7f1254726f4d3e34b_freepik-export-20240501185959vjg2-p-800.webp" alt="">
+          </div>
+        </div>
+        <div class="basis-[40%] relative">
+          <div class="pb-10">
+            <p class="text-white pt-0 text-3xl font-bold hover transition-all duration-[0.8s]">VortexPulse</p>
+            <p class="text-red-600 pt-5 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+            <p class="text-red-600 pt-5 font-semibold text-2xl">$ 180.00 USD</p>
+            <p class="text-white pt-5 leading-7 hover transition-all duration-[0.8s]">Journey through the stars with Nebula Nectar, where each step feels like a cosmic dance. 
+              These celestial-inspired shoes combine otherworldly aesthetics with earthly comfort. 
+              Let Nebula Nectar be your cosmic companion as you explore the universe of fashion.</p>
+            <p class="text-white pt-3 font-semibold hover transition-all duration-[0.8s]">SKU: KT1439442</p>
+            <p class="text-white font-semibold uppercase text-xl pt-3 hover transition-all duration-[0.8s]">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+          </div>
+          <div>
+            <button class="bg-red-600 text-white w-full py-2 rounded-md transition-all duration-[0.4s] hover:bg-white hover:text-red-600  hover: shadow">Add To Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center items-center gap-2 pt-[2%]">
+      <div class="px-5 py-2 bg-red-600 rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+      <div class="w-4 h-4 bg-white rounded-full cursor-pointer"></div>
+    </div>
+    <div class="xl:px-[80px] px-[20px] pt-[5%] pb-[2%]">
+      <div class="flex border-y-[2px] gap-3 py-8 ">
+        <p class="text-white font-bold text-4xl">Most Selling</p>
+        <p class="text-red-600 font-bold text-4xl">Sneakers</p>
+      </div>
+    </div> 
+    <div>
+      <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 xl:px-[80px] px-[20px] pb-[10%] gap-4 justify-center align-center">
+        <div class="flex flex-col justify-center items-center relative product-detail-card hover-card cursor-pointer">
+          <div class="absolute top-0 left-0 product-detail-card-overlay opacity-0 transition-all duration-[0.8s]">
+            <img class="rounded-t-2xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/66360002b2f1ba975f307870_7652.webp" alt="">
+          </div>
+          <div class="absolute top-[4%] left-[2%] bg-red-600 px-4 py-1 rounded-md text-white text-sm">On sale</div>
+          <div class="xl:pt-[1.8%] pt-[1.8%]">
+            <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635ffd5623b2c740b1b5287_7433.webp" alt="">
+          </div>
+          <div class="flex flex-col justify-center items-center pt-[50px] relative w-full h-full">
+            <div class="bg-white absolute top-0 left-0 w-full h-full rounded-b-2xl opacity-0 product-detail-card-overlay transition-all duration-[0.8s]"></div>
+            <p class="text-white text-xl font-semibold relative hover transition-all duration-[0.8s]">Velocity Venture</p>
+            <p class="text-red-600 text-xl pt-[1%] relative hover-first transition-all duration-[0.8s]">&starf;&starf;&starf;&starf;&starf;</p>
+            <p class="text-red-600 text-xl font-semibold pt-[4%] hover-first relative transition-all duration-[0.8s]">$ 45.00 USD &nbsp;&nbsp;&nbsp;<del class="text-white text-[17px] hover transition-all duration-[0.4s]">$ 60.00 USD</del></p>
+            <div class="flex gap-4 pb-[8%] opacity-0 relative product-detail-card-overlay transition-all duration-[0.8s] pt-[4%]">
+              <button class="relative bg-red-600 py-2 px-5 text-white rounded-md box-shadow hover:bg-white hover:text-red-600 transition-all duration-[0.8s] ">Add To Cart</button>
+              <button class="relative py-2 px-5 text-black rounded-md bg-white box-shadow hover:bg-black hover:text-white transition-all duration-[0.8s]">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center w-full h-full items-center relative product-detail-card hover-card cursor-pointer">
+          <div class="absolute top-0 w-full left-0 product-detail-card-overlay opacity-0 transition-all duration-[0.8s] overflow-hidden">
+            <img class="rounded-t-2xl w-full h-full" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663600ea1fb4e27207ded41d_620.webp" alt="">
+          </div>
+          <div class="absolute top-[4%] left-[2%] bg-red-600 px-4 py-1 rounded-md text-white text-sm">On sale</div>
+          <div class="xl:pt-[16.8%] pt-[16.9%]">
+            <img class="w-full h-full" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663600e4b86c9e9e0dde0da6_620.webp" alt="">
+          </div>
+          <div class="flex flex-col justify-center items-center pt-[50px] relative w-full h-full overflow-hidden">
+            <div class="bg-white absolute top-0 left-0 w-full h-full rounded-b-2xl opacity-0 product-detail-card-overlay transition-all duration-[0.8s]"></div>
+            <p class="text-white text-xl font-semibold relative hover transition-all duration-[0.8s]">Serene Sole</p>
+            <p class="text-red-600 text-xl pt-[1%] relative hover-first transition-all duration-[0.8s]">&starf;&starf;&starf;&starf;</p>
+            <p class="text-red-600 text-xl font-semibold pt-[4%] hover-first relative transition-all duration-[0.8s]">$ 100.00 USD &nbsp;&nbsp;&nbsp;<del class="text-white text-[17px] hover transition-all duration-[0.4s]">$ 120.00 USD</del></p>
+            <div class="flex gap-4 pb-[8%] opacity-0 relative product-detail-card-overlay transition-all duration-[0.8s] pt-[4%]">
+              <button class="relative bg-red-600 py-2 px-5 text-white rounded-md box-shadow hover:bg-white hover:text-red-600 transition-all duration-[0.8s] ">Add To Cart</button>
+              <button class="relative py-2 px-5 text-black rounded-md bg-white box-shadow hover:bg-black hover:text-white transition-all duration-[0.8s]">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-center items-center relative product-detail-card hover-card cursor-pointer">
+          <div class="absolute top-0 left-0 product-detail-card-overlay opacity-0 transition-all duration-[0.8s]">
+            <img class="rounded-t-2xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/66357106ee508571ec3a7b49_975.webp" alt="">
+          </div>
+          <div class="absolute top-[4%] left-[2%] bg-red-600 px-4 py-1 rounded-md text-white text-sm">On sale</div>
+          <div class="xl:pt-[10.1%] pt-[10.1%]">
+            <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635ffaf0edfd934c9d9a69f_9402-p-800.webp" alt="">
+          </div>
+          <div class="flex flex-col justify-center items-center pt-[50px] relative w-full h-full">
+            <div class="bg-white absolute top-0 left-0 w-full h-full rounded-b-2xl opacity-0 product-detail-card-overlay transition-all duration-[0.8s]"></div>
+            <p class="text-white text-xl font-semibold relative hover transition-all duration-[0.8s]">NovaGrip Blaze</p>
+            <p class="text-red-600 text-xl pt-[1%] relative hover-first transition-all duration-[0.8s]">&starf;&starf;&starf;&starf;&starf;</p>
+            <p class="text-red-600 text-xl font-semibold pt-[4%] hover-first relative transition-all duration-[0.8s]">$ 95.00 USD &nbsp;&nbsp;&nbsp;<del class="text-white text-[17px] hover transition-all duration-[0.4s]">$ 120.00 USD</del></p>
+            <div class="flex gap-4 pb-[8%] opacity-0 relative product-detail-card-overlay transition-all duration-[0.8s] pt-[4%]">
+              <button class="relative bg-red-600 py-2 px-5 text-white rounded-md box-shadow hover:bg-white hover:text-red-600 transition-all duration-[0.8s] ">Add To Cart</button>
+              <button class="relative py-2 px-5 text-black rounded-md bg-white box-shadow hover:bg-black hover:text-white transition-all duration-[0.8s]">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="xl:px-[80px] px-[20px] pt-[5%] pb-[2%]">
+      <div class="flex border-y-[2px] gap-3 py-8 ">
+        <p class="text-white font-bold text-4xl">Our Featured</p>
+        <p class="text-red-600 font-bold text-4xl">Sneakers</p>
+      </div>
+    </div> 
+    <div class="xl:px-[80px] px-[20px] pb-[4%]">
+      <div class="md:flex items-center justify-center md:gap-4 gap-2 lg:flex-nowrap flex-wrap grid grid-cols-1 ">
+        <button class="text-white bg-red-600 px-7 py-2 rounded-md text-lg">Sneakers</button>
+        <button class="text-black bg-white px-7 py-2 rounded-md text-lg box-shadow hover:bg-red-600 hover:text-white transition-all duration-[0.3s]">Boots</button>
+        <button class="text-black bg-white px-7 py-2 rounded-md text-lg box-shadow hover:bg-red-600 hover:text-white transition-all duration-[0.3s]">Formal</button>
+        <button class="text-black bg-white px-7 py-2 rounded-md text-lg box-shadow hover:bg-red-600 hover:text-white transition-all duration-[0.3s]">Turfs</button>
+        <button class="text-black bg-white px-7 py-2 rounded-md text-lg box-shadow hover:bg-red-600 hover:text-white transition-all duration-[0.3s]">Loafers</button>
+        <button class="text-black bg-white px-7 py-2 rounded-md text-lg box-shadow hover:bg-red-600 hover:text-white transition-all duration-[0.3s]">Keats</button>
+      </div>
+    </div>
+    <div class="xl:px-[80px] px-[20px]">
+      <div class="grid lg:grid-cols-2 grid-cols-1 gap-x-10 gap-y-5">
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-md" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663600ea1fb4e27207ded41d_620.webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s]">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="xl:basis-[80%] basis-[60%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663600e4b86c9e9e0dde0da6_620.webp" alt="">
+            </div>
+            <div class="xl:basis-[50%] basis-[60%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">Rogue Rhythum</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$210.00 USD</p>
+                <del class="text-white font-semibold text-lg">$230.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI3450958</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer bg-white product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center xl:pb-10 pb-5 absolute top-0 left-0 w-full h-[80%]">
+            <div class="bg-white absolute w-full h-full top-0 left-0"></div>
+            <img class="bg-white absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6634b4bc080b4cb609ad7e59_133039.webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="md:basis-[80%] basis-[50%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6635f361cd2e6897f1cf4331_134695-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">StarShoe</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$375.00 USD</p>
+                <del class="text-white font-semibold text-lg">$400.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI3450958</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/6637a302c9a19ed3fb520587_1705379.webp" alt="">
+            <div class="relative z[4] md:flex hidden">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="basis-[80%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%]">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/66356fae0e17c1d06a7fb65a_8693-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">Mystic Glide</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$210.00 USD</p>
+                <del class="text-white font-semibold text-lg">$240.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: HI1439442</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="relative product-detail-card ">
+          <div class="cursor-pointer product-detail-card-overlay opacity-0 transition-all duration-[0.8s] flex items-end justify-center pb-10 absolute top-0 left-0 w-full h-[80%]">
+            <img class="absolute top-0 left-0 w-full h-full object-cover rounded-xl" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663573b9b8dd9d235ae4e878_1618.webp" alt="">
+            <div class="relative md:flex hidden z[4]">
+              <button class="border-change bg-red-600 text-white py-2 px-5 rounded-md mr-3 hover:bg-white  hover:text-red-600 transition-all duration-[0.4s] ">Add To Cart</button>
+              <button class="py-2 px-5 bg-white text-black rounded-md hover:bg-black hover:text-white transition-all duration-[0.4s] shadow">View Details</button>
+            </div>
+          </div>
+          <div class="flex md:flex-row flex-col lg:items-center md:gap-20 pb-[150px] ">
+            <div class="basis-[80%]">
+              <button class="absolute top-0 left-0 ml-4 bg-red-600 text-md text-white py-1 px-3 rounded-md mt-[2%] ">On sale</button>
+              <img src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1148/663573a7f1254726f4d3e34b_freepik-export-20240501185959vjg2-p-800.webp" alt="">
+            </div>
+            <div class="basis-[50%]">
+              <div class="pt-16">
+                <h1 class="text-white text-xl font-semibold">VortexPulse</h1>
+                <p class="text-red-600 text-2xl">&starf;&starf;&starf;&starf;&starf;</p>
+              </div>
+              <div class="pt-3 pb-4">
+                <p class="text-red-600 font-semibold text-xl">$180.00 USD</p>
+                <del class="text-white font-semibold text-lg">$210.00 USD</del>
+              </div>
+              <p class="text-white font-semibold pb-5">SKU: KT1439442</p>
+              <p class="text-white font-semibold uppercase text-xl">Stock: <span class="text-red-600 text-lg">&nbsp;available</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col justify-center items-center ">
+      <h1 class="text-white font-bold text-4xl pb-5">Review From Clients</h1>
+      <p class="text-white font-semibold  text-[15px] w-[50%] flex justify-center text-center pb-8 text-[rgb(211,211,211)]">"See what our valued customers have to say about their ShoeFlow experience! From tech enthusiasts to professionals and digital nomads</p>
+      <div class="flex justify-center align-center gap-10 h-full">
+        <div class="rounded-full w-[8%] hover:border-white hover:border-[2px] cursor-pointer mb-12 h-full">
+          <img class="rounded-full" src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66312dcf103b5edc9ccc11e5_portrait-bearded-young.webp" alt="photo">
+        </div>
+        <div class="rounded-full w-[8%] hover:border-white hover:border-[2px] cursor-pointer  mt-10 h-full">
+          <img class="rounded-full"  src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66312dcf103b5edc9ccc11cb_joanna-nix-walkup-h2pnXHMz8YM-unsplash.webp" alt="">
+        </div>
+        <div class="w-[9%] border-red-600 border-[4px] h-full rounded-full">
+          <img class="rounded-full h-[130px]"  src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66312dcf103b5edc9ccc11e3_young-happy-smiling-african-american-guy-yellow-hoodie-heard-very-funny-joke-laughed.webp" alt="">
+        </div>
+        <div class="rounded-full w-[8%] hover:border-white hover:border-[2px] cursor-pointer mt-10 h-full">
+          <img class="rounded-full"  src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66312dcf103b5edc9ccc11e4_young-pretty-young-woman-.webp" alt="">
+        </div>
+        <div class="rounded-full w-[8%] hover:border-white hover:border-[2px] cursor-pointer mb-14 h-full">
+          <img class="rounded-full"  src="https://cdn.prod.website-files.com/66312dcf103b5edc9ccc1113/66312dcf103b5edc9ccc11c8_studio-portrait-.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
